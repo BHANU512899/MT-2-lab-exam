@@ -72,7 +72,6 @@ app.get('/rules', (req, res) => {
   );
 });
 
-// Q2. JSON responses
 app.get('/events', (req, res) => {
   res.status(200).json(events);
 });
@@ -85,7 +84,6 @@ app.get('/events/:id', (req, res) => {
   res.status(200).json(events[index]);
 });
 
-// Q3. Add, update, delete events and register students
 app.post('/events', (req, res) => {
   const body = req.body;
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
@@ -222,7 +220,6 @@ app.post('/events/:id/register', (req, res) => {
   });
 });
 
-// Q4. Error handling
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' });
 });
