@@ -1,7 +1,3 @@
-// Part B: MongoDB Queries for College Event Registration Application
-// Run in mongosh, MongoDB Compass (Mongosh tab), or VS Code MongoDB Playground
-
-// Setup: Select database and insert initial event records (run once)
 use('eventsDB');
 
 db.events.insertMany([
@@ -55,7 +51,6 @@ db.events.insertMany([
   }
 ]);
 
-// Q5. New event: Insert Technical event id 7 ("AI Workshop") and display all Technical events
 db.events.insertOne({
   id: 7,
   name: 'AI Workshop',
@@ -67,13 +62,11 @@ db.events.insertOne({
 
 db.events.find({ category: 'Technical' });
 
-// Q6. Fee search: Display only name and fee of events with fee from 100 to 250 (inclusive)
 db.events.find(
   { fee: { $gte: 100, $lte: 250 } },
   { _id: 0, name: 1, fee: 1 }
 );
 
-// Q7. Open registrations: Technical and Business events with at least 1 seat left, sorted by fee low to high
 db.events
   .find({
     category: { $in: ['Technical', 'Business'] },
@@ -81,7 +74,6 @@ db.events
   })
   .sort({ fee: 1 });
 
-// Q8. Fee revision: Increase fee of every Cultural event by 25; add tag "featured" to event id 1 without duplicates
 db.events.updateMany(
   { category: 'Cultural' },
   { $inc: { fee: 25 } }
@@ -92,7 +84,6 @@ db.events.updateOne(
   { $addToSet: { tags: 'featured' } }
 );
 
-// Q9. End-of-day registration update: Single ordered bulkWrite() call
 db.events.bulkWrite([
   {
     insertOne: {
